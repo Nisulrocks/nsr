@@ -36,6 +36,7 @@ ASKED = [
     ("What does NSR stand for?", "NSR 1 is short for NS-Rocks 1. NS is our studio, Nisulrocks Studios, and Rocks is the name of this version. If you see NSR1 or NSR OS somewhere, that is the same operating system."),
     ("How much memory does it need?", "2 GB is the least we would use. We tried it with 1 GB: it starts and our own apps run, but websites get slow."),
     ("Is it a Linux of its own?", "No. NSR 1 is based on Fedora Linux. What we build is on top of that: the desktop, the look and the apps."),
+    ("Is NSR 1 open source?", "Partly. The open source programs in it stay open source, and their code is on GitHub together with everything we changed in them. Our own desktop and apps are not open source."),
     ("Can I install normal Linux apps?", "Yes. The App Store has the apps from Flathub, and Firefox and LibreOffice are there from the start."),
     ("Do my Windows programs run?", "Not directly. Many have a Linux version, and the App Store has Bottles, which runs some Windows programs."),
     ("What about games?", "Steam is in the App Store. We have not tested games properly yet, so we promise nothing until we have."),
@@ -84,6 +85,7 @@ end = fold(5, "dawn", "download", """
 <footer>
 <p>NSR 1 “Rocks” is developed by NS, Nisulrocks Studios. It is based on Fedora Linux, and neither made nor endorsed by the Fedora Project.</p>
 <p>Fedora, Linux, Linux Mint, Firefox, LibreOffice, Flathub, Steam, Windows, Word, Excel, PowerPoint and Raspberry Pi are names that belong to their owners.</p>
+<p><a href="https://github.com/Nisulrocks/nsr-source">Source code of the open source parts</a></p>
 </footer>
 """)
 DOCK = [("look", "Preview", "Look"), ("speed", "Monitor", "Speed"), ("apps", "Apps", "Apps"), ("office", "Office", "Office"), ("questions", "Welcome", "Questions"), ("download", "Store", "Download")]
