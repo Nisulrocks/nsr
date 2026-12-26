@@ -6,6 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 HOME = "https://nisulrocks.github.io/nsr/"
+GOOGLE = "hmaT1w9IRdoD-4yM02n4oxquNrJyA7nho0cVwvcL0II"   # shows Google that the page is ours; has to stay
 # The upper edge of a fold, 1440 wide and 260 high, stretched to the width of the window.
 CURVES = ["M0 226C230 204 410 60 720 74S1180 176 1440 28", "M0 58C260 20 430 196 760 188S1200 26 1440 92",
           "M0 204C210 226 420 92 700 66S1240 98 1440 190", "M0 40C330 24 470 214 800 206S1230 90 1440 44",
@@ -105,6 +106,7 @@ page = f"""<!doctype html>
 <meta name="description" content="{ABOUT}">
 <link rel="canonical" href="{HOME}">
 <meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="{GOOGLE}">
 <meta name="theme-color" content="#0d1033">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{ABOUT}">
