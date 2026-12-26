@@ -1,8 +1,11 @@
 """Writes index.html. The folds repeat, so they are drawn here; everything else is plain text.
     py -3 website/build.py"""
+import json
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).parent
+HOME = "https://nisulrocks.github.io/nsr/"
 # The upper edge of a fold, 1440 wide and 260 high, stretched to the width of the window.
 CURVES = ["M0 226C230 204 410 60 720 74S1180 176 1440 28", "M0 58C260 20 430 196 760 188S1200 26 1440 92",
           "M0 204C210 226 420 92 700 66S1240 98 1440 190", "M0 40C330 24 470 214 800 206S1230 90 1440 44",
@@ -29,6 +32,7 @@ APPS = [("Files", "Files"), ("TextEditor", "Text Editor"), ("Terminal", "Termina
 RACE = [("NSR 1", "1.9", "ours"), ("Linux Mint 27, Cinnamon", "5.0", ""), ("Linux Mint 27, Xfce", "8.1", "")]
 ASKED = [
     ("When can I download it?", "We expect mid 2027. The download will be right here on this page: one ISO file that you write to a USB stick and start your computer from, as with any other Linux."),
+    ("What does NSR stand for?", "NSR 1 is short for NS-Rocks 1. NS is our studio, Nisulrocks Studios, and Rocks is the name of this version. If you see NSR1 or NSR OS somewhere, that is the same operating system."),
     ("How much memory does it need?", "2 GB is the least we would use. We tried it with 1 GB: it starts and our own apps run, but websites get slow."),
     ("Is it a Linux of its own?", "No. NSR 1 is based on Fedora Linux. What we build is on top of that: the desktop, the look and the apps."),
     ("Can I install normal Linux apps?", "Yes. The App Store has the apps from Flathub, and Firefox and LibreOffice are there from the start."),
@@ -82,7 +86,16 @@ end = fold(5, "dawn", "download", """
 </footer>
 """)
 DOCK = [("look", "Preview", "Look"), ("speed", "Monitor", "Speed"), ("apps", "Apps", "Apps"), ("office", "Office", "Office"), ("questions", "Welcome", "Questions"), ("download", "Store", "Download")]
-TITLE, ABOUT = "NSR 1, coming 2027", "A desktop system for your PC that is quick on modest hardware and nice to look at. Expected mid 2027."
+TITLE = "NSR 1 by Nisulrocks Studios, coming 2027"
+ABOUT = "NSR 1 (NSR1, NS-Rocks 1) is an operating system for your PC by Nisulrocks Studios. Quick on modest hardware and nice to look at. Expected mid 2027."
+# For search engines: who we are, and all the ways to write the name. Only what the page itself says.
+FACTS = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": HOME + "#studio", "name": "Nisulrocks Studios", "alternateName": ["NS", "Nisulrocks"], "url": HOME,
+     "logo": HOME + "img/icon-180.png", "sameAs": ["https://www.instagram.com/nisulrocks_studios/"]},
+    {"@type": "WebSite", "@id": HOME + "#site", "name": "NSR 1", "alternateName": ["NSR1", "NS-Rocks 1", "NSR OS"], "url": HOME, "inLanguage": "en", "publisher": {"@id": HOME + "#studio"}},
+    {"@type": "WebPage", "@id": HOME, "url": HOME, "name": TITLE, "description": ABOUT, "isPartOf": {"@id": HOME + "#site"}, "primaryImageOfPage": HOME + "img/card.jpg",
+     "about": {"@type": "Thing", "name": "NSR 1", "alternateName": ["NSR1", "NS-Rocks 1", "NSR OS"], "description": "An operating system for PCs, based on Fedora Linux"}},
+]}
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -90,17 +103,21 @@ page = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{TITLE}</title>
 <meta name="description" content="{ABOUT}">
+<link rel="canonical" href="{HOME}">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0d1033">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{ABOUT}">
+<meta property="og:site_name" content="NSR 1">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nisulrocks.github.io/nsr/">
-<meta property="og:image" content="https://nisulrocks.github.io/nsr/img/card.jpg">
+<meta property="og:url" content="{HOME}">
+<meta property="og:image" content="{HOME}img/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{json.dumps(FACTS, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>
 <body>
 <a class="skip" href="#look">Skip to the content</a>
@@ -110,7 +127,7 @@ page = f"""<!doctype html>
 <header class="bar">{N}<span>NSR 1</span><time id="clock"></time></header>
 <div class="words">
 <h1>Your old laptop, like new.</h1>
-<p>NSR 1 is a desktop system for your PC. It is quick on modest hardware and nice to look at on any.</p>
+<p>NSR 1 by Nisulrocks Studios is a desktop system for your PC. Quick on modest hardware, and nice to look at.</p>
 </div>
 <div class="glass" tabindex="0" role="group" aria-label="Coming 2027. A piece of glass: move it with the mouse or the arrow keys.">{N}<div><strong>Coming 2027</strong><span>Expected mid 2027</span></div></div>
 </section>
@@ -123,5 +140,13 @@ page = f"""<!doctype html>
 </body>
 </html>
 """
-(HERE / "index.html").write_text(page, encoding="utf-8", newline="\n")
+index, sitemap = HERE / "index.html", HERE / "sitemap.xml"
+# The date tells search engines that something changed, so it only moves when something did.
+if not sitemap.exists() or index.read_text(encoding="utf-8") != page:
+    sitemap.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{HOME}</loc><lastmod>{date.today()}</lastmod></url>
+</urlset>
+""", encoding="utf-8", newline="\n")
+index.write_text(page, encoding="utf-8", newline="\n")
 print("index.html", len(page), "characters")
