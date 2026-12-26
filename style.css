@@ -1,0 +1,130 @@
+/* NSR 1. The page is the wallpaper carried on: every section is one more fold of the rock,
+   bright along its edge and dark below it. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/Inter-Regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/Inter-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 500; font-display: swap; src: url(fonts/InterDisplay-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 600; font-display: swap; src: url(fonts/InterDisplay-SemiBold.woff2) format("woff2"); }
+
+:root {
+  --snow: #f4f4ff;
+  --mist: #c9cbea;
+  --night: #080a20;
+  --side: clamp(22px, 7vw, 120px);
+  --edge: clamp(84px, 17vw, 280px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { font: 400 clamp(16px, 1.15vw, 19px)/1.55 Inter, system-ui, sans-serif; color: var(--snow); overflow-x: hidden; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #9db4ff; outline-offset: 4px; border-radius: 8px; }
+h1, h2 { font-family: "Inter Display", Inter, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5.6vw, 88px); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 44px; z-index: 30; background: #fff; color: #111; padding: 10px 16px; border-radius: 10px; }
+
+/* The menu bar, as on the desktop */
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; height: 34px; padding: 0 16px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; background: rgb(8 10 38 / .28); }
+.bar svg { width: 17px; height: 17px; }
+.bar time { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* The first fold: the wallpaper itself with a piece of glass on it */
+.hero { position: relative; min-height: calc(100vh + var(--edge) * .63); min-height: calc(100svh + var(--edge) * .63); overflow: hidden; background: var(--night) url(img/rocks.webp) center / cover; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .words { position: relative; z-index: 1; padding: clamp(92px, 17vh, 190px) var(--side) 0; }
+h1 { font-size: clamp(50px, 9.6vw, 164px); letter-spacing: -0.045em; line-height: .96; }
+.hero p { max-width: 31em; margin-top: 1.5em; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.45; }
+.drawn h1, .drawn .words p { color: transparent; }
+.glass { position: absolute; z-index: 2; right: var(--side); bottom: calc(var(--edge) * .63 + max(132px, 17vh)); display: flex; align-items: center; gap: clamp(16px, 1.8vw, 28px); padding: clamp(20px, 2.1vw, 34px) clamp(26px, 2.8vw, 46px); border-radius: clamp(28px, 3vw, 46px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; text-shadow: 0 1px 12px rgb(5 6 30 / .55);
+  background: rgb(255 255 255 / .1); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .16), 0 18px 50px rgb(3 4 26 / .45); }
+.glass:active { cursor: grabbing; }
+.drawn .glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.glass svg { width: clamp(46px, 4.6vw, 76px); height: auto; flex: none; }
+.glass strong { display: block; font: 600 clamp(27px, 3vw, 50px)/1.05 "Inter Display", Inter, sans-serif; letter-spacing: -0.03em; }
+.glass span { display: block; margin-top: 5px; font-size: clamp(15px, 1.25vw, 20px); }
+.glass path { stroke-dasharray: 1010; animation: draw 1.7s .35s cubic-bezier(.6, 0, .2, 1) backwards; }
+@keyframes draw { from { stroke-dashoffset: 1010; } }
+
+/* One fold */
+/* The curves go down to 236 of 260, so that much lies over the fold before. */
+.fold { position: relative; margin-top: calc(var(--edge) * -.93); }
+.fold > .edge { display: block; width: 100%; height: var(--edge); margin-bottom: -2px; pointer-events: none; overflow: visible; clip-path: inset(-90px 0 0); }
+.edge path { fill: none; vector-effect: non-scaling-stroke; }
+.edge .shade { fill: #04051a; opacity: .62; filter: blur(24px); }
+.edge .glow { stroke: var(--rim); stroke-width: 34; opacity: .5; filter: blur(20px); }
+.edge .rim { stroke: var(--rim); stroke-width: 3; opacity: .8; }
+.fold > .inside { position: relative; background: linear-gradient(var(--mid), var(--deep) min(62%, 780px)); padding: clamp(10px, 2vw, 34px) var(--side) calc(var(--edge) * .93 + clamp(70px, 8vw, 140px)); }
+.lead { max-width: 33em; margin-top: 1.2em; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; }
+.small { max-width: 46em; font-size: 14.5px; line-height: 1.55; color: var(--mist); }
+
+.cobalt { --rim: #8e9bff; --crest: #4a56ee; --mid: #262c8c; --deep: #0b0d2c; }
+.violet { --rim: #a98cff; --crest: #6847cd; --mid: #3a2682; --deep: #160f36; }
+.magenta { --rim: #ff9fe6; --crest: #b04c9c; --mid: #6a2a6b; --deep: #28112e; }
+.coral { --rim: #ffb3a6; --crest: #cf5566; --mid: #7a2d43; --deep: #2b111b; }
+.dawn { --rim: #ffffff; --crest: #e9ecff; --mid: #ccd3ff; --deep: #e9c3e2; color: #14163a; }
+
+/* The desktop, light and dark */
+.shot { position: relative; margin: clamp(34px, 4.5vw, 72px) 0 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 22px); box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 40px 90px rgb(2 3 20 / .55); }
+.shot .day { position: absolute; inset: 0; clip-path: circle(0 at 88% 0); transition: clip-path .9s cubic-bezier(.5, 0, .2, 1); }
+#light:checked ~ .shot .day { clip-path: circle(142% at 88% 0); }
+.pick { position: absolute; opacity: 0; pointer-events: none; }
+.switch { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 99px; background: rgb(255 255 255 / .13); }
+.switch label { padding: 9px 22px; border-radius: 99px; font-weight: 600; font-size: 16px; cursor: pointer; }
+#dark:checked ~ .switch [for=dark], #light:checked ~ .switch [for=light] { background: #fff; color: #171a4a; }
+#dark:focus-visible ~ .switch [for=dark], #light:focus-visible ~ .switch [for=light] { outline: 3px solid #9db4ff; outline-offset: 3px; }
+
+/* From the password to the desktop */
+.race { margin: clamp(34px, 4vw, 60px) 0 34px; display: grid; gap: clamp(20px, 2.4vw, 34px); }
+.race div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 20px; }
+.race dt { font-weight: 600; font-size: clamp(17px, 1.5vw, 22px); }
+.race dd { font: 500 clamp(30px, 4vw, 62px)/1 "Inter Display", Inter, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.race i { grid-column: 1 / -1; height: clamp(12px, 1.2vw, 18px); border-radius: 99px; background: linear-gradient(90deg, rgb(255 255 255 / .28), rgb(255 255 255 / .5)); width: calc(var(--t) / 8.1 * 100%); }
+.race .ours i { background: linear-gradient(90deg, #7f6bff, #ff9fe6); }
+.race.runs i { animation: fill calc(var(--t) * 1s) linear; }
+@keyframes fill { from { width: 0; } }
+button, .follow { font: 600 17px/1 Inter, sans-serif; color: #1a1440; background: #fff; border: 0; border-radius: 99px; padding: 16px 28px; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .follow:hover { background: #e4e2ff; }
+button[disabled] { opacity: .55; cursor: default; }
+#speed .small { margin-top: 30px; }
+
+/* Apps: as in the app grid */
+.apps { list-style: none; padding: 0; margin: clamp(38px, 5vw, 76px) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(88px, 11vw, 150px), 1fr)); gap: clamp(24px, 3vw, 46px) 12px; text-align: center; font-size: 15px; }
+.apps img { display: block; width: clamp(62px, 6.6vw, 98px); height: auto; margin: 0 auto 10px; }
+
+/* Questions people really asked */
+.ask { margin-top: clamp(28px, 4vw, 60px); max-width: 860px; }
+.ask details { border-top: 1px solid rgb(255 255 255 / .2); }
+.ask details:last-child { border-bottom: 1px solid rgb(255 255 255 / .2); }
+.ask summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; font: 500 clamp(19px, 1.9vw, 27px)/1.25 "Inter Display", Inter, sans-serif; letter-spacing: -0.015em; position: relative; }
+.ask summary::-webkit-details-marker { display: none; }
+.ask summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 11px; height: 11px; margin-top: -9px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .25s; }
+.ask details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.ask p { max-width: 38em; padding: 0 0 26px; color: #dfe0f7; }
+
+/* The last fold is the light wallpaper */
+.dawn h2 { font-size: clamp(54px, 11.5vw, 190px); letter-spacing: -0.05em; }
+.dawn .inside { padding-bottom: 150px; }
+.dawn .follow { background: #14163a; color: #fff; margin-top: 34px; }
+.dawn .follow:hover { background: #2b2f78; }
+.dawn :focus-visible { outline-color: #2b3bd6; }
+.dawn footer { margin-top: clamp(80px, 11vw, 170px); font-size: 14.5px; max-width: 48em; color: #34365f; }
+.dawn footer p + p { margin-top: .8em; }
+
+/* The dock leads through the page */
+.dock { position: fixed; z-index: 20; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 2px; padding: 7px 8px 5px; border-radius: 24px; background: rgb(18 18 52 / .5); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .12), 0 12px 40px rgb(3 4 26 / .45); }
+.dock a { width: 72px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.3; color: #fff; text-decoration: none; border-radius: 14px; }
+.dock img { display: block; width: 46px; height: 46px; margin: 0 auto 2px; transition: transform .18s; }
+.dock a:hover img, .dock a:focus-visible img { transform: translateY(-6px) scale(1.12); }
+section[id] { scroll-margin-top: calc(var(--edge) * -.7); }
+
+@media (max-width: 760px) {
+  .glass { left: var(--side); right: auto; bottom: calc(var(--edge) * .63 + 122px); }
+  .shot { margin-inline: calc(var(--side) * -.55); }
+  .dock a { width: calc((100vw - 44px) / 6); max-width: 64px; font-size: 10.5px; }
+  .dock img { width: 40px; height: 40px; }
+  .apps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 350px) { .dock a { font-size: 9px; } }
+@media (max-height: 620px) and (min-width: 761px) { .glass { bottom: calc(var(--edge) * .63 + 100px); } .hero .words { padding-top: 70px; } h1 { font-size: 8vw; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
