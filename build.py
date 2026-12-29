@@ -37,8 +37,8 @@ ASKED = [
     ("How much memory does it need?", "2 GB is the least we would use. We tried it with 1 GB: it starts and our own apps run, but websites get slow."),
     ("Is it a Linux of its own?", "No. NSR 1 is based on Fedora Linux. What we build is on top of that: the desktop, the look and the apps."),
     ("Is NSR 1 open source?", "Partly. The open source programs in it stay open source, and their code is on GitHub together with everything we changed in them. Our own desktop and apps are not open source."),
-    ("Can I install normal Linux apps?", "Yes. The App Store has the apps from Flathub, and Firefox and LibreOffice are there from the start."),
-    ("Do my Windows programs run?", "Not directly. Many have a Linux version, and the App Store has Bottles, which runs some Windows programs."),
+    ("Can I install normal Linux apps?", "Yes. The App Store has the apps from Flathub. Firefox and LibreOffice are there from the start, and Google Chrome is one click in the Welcome."),
+    ("Do my Windows programs run?", "Many do not have to: type the name of an app into the App Store, and you get its version for NSR or its website as an app. If there is none, double-click the Windows program and NSR tries to run it, sealed off from your files. It uses Wine for that: many programs run, others do not. Microsoft Office, Adobe programs and games with strict cheat protection do not."),
     ("What about games?", "Steam is in the App Store. We have not tested games properly yet, so we promise nothing until we have."),
     ("Does it run on a Raspberry Pi?", "No. It needs a 64-bit Intel or AMD processor, the kind in most laptops and PCs."),
 ]
