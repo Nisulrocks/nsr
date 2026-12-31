@@ -58,11 +58,10 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   slide.addEventListener("input", () => { mine = true; want = slide.value / 100; if (still) { now = want; show(); } else go(); });
   if (!still) {
     peel.classList.add("moves");
-    measure();
     addEventListener("scroll", look, { passive: true });
-    let wide = innerWidth;
-    // On phones the height changes with the address bar all the time; only a new width counts there.
-    addEventListener("resize", () => { if (innerWidth !== wide || matchMedia("(hover: hover)").matches) { wide = innerWidth; measure(); } });
+    // Again when the letters arrive or the width changes. The height of a phone's window changes with the address bar all the time and does not count.
+    new ResizeObserver(measure).observe(pin);
+    if (matchMedia("(hover: hover)").matches) addEventListener("resize", measure);
   }
   show();
 }
