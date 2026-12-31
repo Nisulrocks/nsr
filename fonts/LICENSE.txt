@@ -1,4 +1,5 @@
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Clock-Round.woff2: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/NunitoFont)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

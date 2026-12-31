@@ -1,5 +1,7 @@
-// The clock, the desktop taken apart, the two films, the race in real time, and the glass.
+// The clock, the light picture, the desktop taken apart, the two films, the race in real time, and the glass.
 "use strict";
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 {
   const clock = document.getElementById("clock");
   const tell = () => {
@@ -11,8 +13,6 @@
   setInterval(tell, 10000);
 }
 
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 {
   // The light picture opens over the dark one only when it is there, or there would be nothing to see opening.
   const light = document.getElementById("light"), day = document.querySelector(".day"), shot = day.parentElement;
@@ -22,11 +22,49 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     day.decode().catch(() => {}).then(() => shot.classList.remove("waits"));
   });
 
-  const slide = document.getElementById("apart"), sheets = document.querySelector(".apart");
-  const set = () => sheets.style.setProperty("--a", slide.value / 100);
+}
+
+// The desktop comes apart while the page scrolls past it. Who takes the slider decides alone, until it is out of sight.
+{
+  const slide = document.getElementById("apart"), sheets = document.querySelector(".apart"), peel = document.querySelector(".peel"), pin = document.querySelector(".pin"), say = document.querySelector(".say");
+  let now = still ? .8 : 0, want = now, mine = false, busy = false, last = 0, top = 0;
+  const show = () => { sheets.style.setProperty("--a", now.toFixed(4)); slide.style.setProperty("--v", now); if (!mine) slide.value = now * 100; };
+  const step = time => {
+    const part = 1 - Math.exp(-Math.min(Math.max(time - last, 0), 60) / 90);
+    last = time;
+    now = Math.abs(want - now) < .0008 ? want : now + (want - now) * part;
+    show();
+    if (now === want) busy = false; else requestAnimationFrame(step);
+  };
+  const go = () => { if (!busy && now !== want) { busy = true; last = performance.now(); requestAnimationFrame(step); } };
+  const look = () => {
+    const box = peel.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) { mine = false; return; }
+    if (mine) return;
+    // Whole for a moment, then apart, then a rest to look at it.
+    const t = Math.min(Math.max(((top - box.top) / (box.height - pin.offsetHeight) - .06) / .72, 0), 1);
+    want = t * t * (3 - 2 * t);
+    go();
+  };
+  const measure = () => {
+    // The words stay beside it where there is room, else they scroll away and only the picture stays.
+    const room = innerHeight - 96, all = pin.offsetHeight, words = say.offsetHeight;
+    top = all + 24 < room ? (room - all) / 2 : Math.max(12, (room - all + words) / 2) - words;
+    pin.style.top = top + "px";
+    peel.style.height = pin.offsetHeight + innerHeight * .95 + "px";
+    look();
+  };
   slide.parentElement.hidden = false;
-  slide.addEventListener("input", set);
-  set();
+  slide.addEventListener("input", () => { mine = true; want = slide.value / 100; if (still) { now = want; show(); } else go(); });
+  if (!still) {
+    peel.classList.add("moves");
+    measure();
+    addEventListener("scroll", look, { passive: true });
+    let wide = innerWidth;
+    // On phones the height changes with the address bar all the time; only a new width counts there.
+    addEventListener("resize", () => { if (innerWidth !== wide || matchMedia("(hover: hover)").matches) { wide = innerWidth; measure(); } });
+  }
+  show();
 }
 
 {
