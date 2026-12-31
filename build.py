@@ -1,5 +1,6 @@
 """Writes index.html. The folds repeat, so they are drawn here; everything else is plain text.
     py -3 website/build.py"""
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,11 @@ CURVES = ["M0 226C230 204 410 60 720 74S1180 176 1440 28", "M0 58C260 20 430 196
           "M0 204C210 226 420 92 700 66S1240 98 1440 190", "M0 40C330 24 470 214 800 206S1230 90 1440 44",
           "M0 210C300 230 520 44 830 52S1290 190 1440 150", "M0 70C240 128 470 236 790 176S1230 18 1440 60",
           "M0 190C190 232 400 128 690 84S1200 40 1440 164", "M0 52C290 8 450 170 770 198S1240 120 1440 36", "M0 216C260 210 440 30 760 62S1210 200 1440 96"]
+
+
+def fresh(name):
+    # Browsers keep these files for ten minutes. A new mark with every change, so that nobody sees the new page with the old look.
+    return f"{name}?{hashlib.sha256((HERE / name).read_bytes().replace(b'\r', b'')).hexdigest()[:8]}"
 
 
 def fold(i, colour, name, inside, label=None):
@@ -208,7 +214,7 @@ page = f"""<!doctype html>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{fresh("style.css")}">
 <script type="application/ld+json">{json.dumps(FACTS, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>
 <body>
@@ -228,7 +234,7 @@ page = f"""<!doctype html>
 <nav class="dock" aria-label="Page">
 {chr(10).join(f'<a href="#{i}"><img src="img/apps/{f}.svg" width="46" height="46" alt="">{n}</a>' for i, f, n in DOCK)}
 </nav>
-<script src="page.js" defer></script>
+<script src="{fresh("page.js")}" defer></script>
 </body>
 </html>
 """
