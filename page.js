@@ -1,4 +1,4 @@
-// The clock, the race in real time, and the glass.
+// The clock, the desktop taken apart, the two films, the race in real time, and the glass.
 "use strict";
 {
   const clock = document.getElementById("clock");
@@ -12,6 +12,35 @@
 }
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+{
+  // The light picture opens over the dark one only when it is there, or there would be nothing to see opening.
+  const light = document.getElementById("light"), day = document.querySelector(".day"), shot = day.parentElement;
+  light.addEventListener("change", () => {
+    if (day.complete && day.naturalWidth) return;
+    shot.classList.add("waits");
+    day.decode().catch(() => {}).then(() => shot.classList.remove("waits"));
+  });
+
+  const slide = document.getElementById("apart"), sheets = document.querySelector(".apart");
+  const set = () => sheets.style.setProperty("--a", slide.value / 100);
+  slide.parentElement.hidden = false;
+  slide.addEventListener("input", set);
+  set();
+}
+
+{
+  const films = [...document.querySelectorAll("#pair video")], play = document.getElementById("play");
+  play.hidden = false;
+  play.addEventListener("click", async () => {
+    play.disabled = true;
+    for (const f of films) { f.preload = "auto"; f.currentTime = 0; }
+    await Promise.all(films.map(f => f.readyState > 3 ? 0 : new Promise(r => { f.addEventListener("canplaythrough", r, { once: true }); f.addEventListener("error", r, { once: true }); f.load(); })));
+    await Promise.allSettled(films.map(f => f.play()));
+    play.disabled = false;
+    play.textContent = "Play again";
+  });
+}
 
 {
   const race = document.getElementById("race"), run = document.getElementById("run");
